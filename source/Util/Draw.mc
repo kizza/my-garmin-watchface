@@ -202,7 +202,8 @@ function drawAHashedArc(dc, x, y, radius, start, end, thickness, segmentCount) {
   var outerRadius = radius;
   var innerRadius = outerRadius - thickness;
   var length = traversedAngleLength(start, end);
-  var increment = length * 1.0 / (segmentCount - 1);
+  // Hashes span the arc over the gaps between them; index zero stays at the start when there is only one.
+  var increment = length * 1.0 / max(1, segmentCount - 1);
 
   for (var i = 0; i < segmentCount; i += 1) {
     drawRadialLine(dc, x, y, innerRadius, outerRadius, Math.ceil(incrementAngle(start, i * increment)));

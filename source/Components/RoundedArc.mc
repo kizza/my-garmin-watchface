@@ -78,19 +78,19 @@ module Components {
         if (self.variant == SOLID) {
           drawRoundedArc(dc, xy.x, xy.y, radius, self.start, self.end, self.thickness);
         } else {
-          var remainderLength = traversedAngleLength(filledPortionEnd, self.end);
-          var segmentCount = Math.floor(remainderLength / 8).toNumber();
-          // debugHash({
-          //   :start => self.start,
-          //   :percentage => self.percentage,
-          //   :length => self.length,
-          //   :filled => filledPortionEnd,
-          //   :end => self.end,
-          //   :segmentCount => segmentCount,
-          //   :remainderLength => remainderLength,
-          // });
+          var fullSegmentCount = Math.floor(self.length / 8).toNumber();
+          var increment = self.length * 1.0 / max(1, fullSegmentCount - 1);
+          var filledLength = traversedAngleLength(self.start, filledPortionEnd);
+          var firstVisibleSegment = 0;
+          if (filledLength > 0) {
+            firstVisibleSegment = min(fullSegmentCount, Math.floor(filledLength / increment).toNumber() + 1);
+          }
+
+          // A suffix of the fixed grid keeps its original angles as the fill advances.
+          var segmentCount = fullSegmentCount - firstVisibleSegment;
+          var hashStart = incrementAngle(self.start, firstVisibleSegment * increment);
           dc.setPenWidth(3);
-          drawAHashedArc(dc, xy.x, xy.y, self.radius, filledPortionEnd, self.end, self.thickness, segmentCount);
+          drawAHashedArc(dc, xy.x, xy.y, self.radius, hashStart, self.end, self.thickness, segmentCount);
         }
       }
 
