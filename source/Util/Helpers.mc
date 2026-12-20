@@ -35,6 +35,14 @@ function randomNumber(size) {
   return Math.rand() % size;
 }
 
+function numberArray(start as Number, end as Number) as Array<Number> {
+  var numbers = new [end + 1 - start];
+  for (var i = start; i <= end; i++) {
+      numbers[i - start] = i;
+  }
+  return numbers;
+}
+
 function isSimulator() as Boolean {
   var deviceSettings = System.getDeviceSettings();
   if (deviceSettings != null) {

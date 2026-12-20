@@ -85,8 +85,10 @@ module Data {
       case "stepsGoal":
         return Data.activityInfo.stepGoal;
       case "stepsPercentage":
+        if (Data.activityInfo.stepGoal == 0) { return 0.0; }
         return percentage(Data.activityInfo.steps * 1.0, Data.activityInfo.stepGoal);
       case "rawStepsPercentage":
+        if (Data.activityInfo.stepGoal == 0) { return 0.0; }
         return (Data.activityInfo.steps * 1.0) / Data.activityInfo.stepGoal;
     }
     return "?";

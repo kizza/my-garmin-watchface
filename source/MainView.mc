@@ -81,6 +81,7 @@ class MainView extends WatchUi.WatchFace {
     Data.read();
 
     if (isSimulator()) {
+      // Start the mocks
       Mocks.mock();
     }
 

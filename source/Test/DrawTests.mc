@@ -41,6 +41,8 @@ function assertMapAngle(input, expected) {
 
 (:test)
 function testOffsetFromCenter(logger) {
+  Layout.center = new Point(120, 120);
+
   assertOffsetFromCenter(100, 0, new Point(120, 20));
   assertOffsetFromCenter(10, 90, new Point(130, 120));
   assertOffsetFromCenter(50, 180, new Point(120, 170));

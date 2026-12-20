@@ -1,9 +1,15 @@
+#!/usr/bin/env bash
+
+cd "$(dirname "$0")/.." || exit 1
+
 DEVICE=vivoactive3
-PRIVATE_KEY=/Users/keiran/Code/kizza/garmin/keys/developer_key.der
-APPNAME=`grep entry manifest.xml | sed 's/.*entry="\([^"]*\).*/\1/'`
+PRIVATE_KEY=.keys/developer_key.der
+APPNAME=$(sed -n 's/.*entry="\([^"]*\)".*/\1/p' manifest.xml)
+GARMIN_HOME="$HOME/Library/Application Support/Garmin/ConnectIQ"
+BIN="$(cat "$GARMIN_HOME/current-sdk.cfg")/bin"
 
 echo "Building (with unit tests)..."
-~/.garmin/bin/monkeyc --unit-test --warn --output dist/${APPNAME}.prg -y ${PRIVATE_KEY} -f monkey.jungle -d ${DEVICE}
+"$BIN/monkeyc" --unit-test --warn --output "dist/${APPNAME}.prg" -y "$PRIVATE_KEY" -f monkey.jungle -d "$DEVICE" || exit $?
 
-echo "Running tests..."
-~/.garmin/bin/monkeydo dist/${APPNAME}.prg ${DEVICE} -t
+echo "Running tests (start the simulator first)..."
+"$BIN/monkeydo" "dist/${APPNAME}.prg" "$DEVICE" -t
