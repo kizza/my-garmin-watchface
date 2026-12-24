@@ -2,6 +2,11 @@ import Toybox.Lang;
 using Toybox.Graphics as Gfx;
 
 module Components {
+  enum ForegroundBehaviour {
+    OVERFLOW = 0,
+    DISTRIBUTE,
+  }
+
   class Dial extends Base {
     typedef Params as {
       :arcStart as Number,
@@ -12,11 +17,13 @@ module Components {
       :iconChar as String or Null,
       :data as Symbol,
       :foreground as Array<Number>,
+      :foregroundBehaviour as ForegroundBehaviour or Null,
       :background as Number,
     };
 
     var data;
     var foreground as Array<Number> = [];
+    var foregroundBehaviour = OVERFLOW;
     var background as Number;
 
     var arc;
@@ -27,6 +34,7 @@ module Components {
       Base.initialize(params);
       self.data = params.get(:data);
       self.foreground = params.get(:foreground);
+      if (params.hasKey(:foregroundBehaviour)) { self.foregroundBehaviour = params.get(:foregroundBehaviour); }
       self.background = params.get(:background);
 
       var variant = Components.RoundedArc.SOLID;
@@ -82,6 +90,14 @@ module Components {
 
     function assignArcAttributes() {
       var percent = Data.lookup(self.data);
+      if (self.foregroundBehaviour == DISTRIBUTE) {
+        arc.percentage = min(1.0, max(0.0, percent));
+        var colourIndex = min(self.foreground.size() - 1, toInteger(Math.floor(arc.percentage * self.foreground.size())));
+        arc.foreground = self.foreground[colourIndex];
+        arc.background = self.background;
+        return;
+      }
+
       var boundPercent = mod(percent, 1.0);
       if (boundPercent == 0.0 && percent > 0) {
         boundPercent = 1.0; // Mod excludes this value

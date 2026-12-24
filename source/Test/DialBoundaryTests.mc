@@ -1,6 +1,78 @@
 using Toybox.Test;
 
 (:test)
+function testDistributedBatteryColoursChangeAtEqualIntervals(logger) {
+  Layout.center = new Types.Point(120, 120);
+  var dial = new Components.Dial({
+    :identifier => "battery",
+    :data => :batteryPercentage,
+    :arcStart => 260,
+    :arcEnd => 140,
+    :arcRadius => 20,
+    :arcThickness => 6,
+    :foreground => [Colours.RED, Colours.YELLOW, Colours.BLUE, Colours.AQUA, Colours.GREEN],
+    :foregroundBehaviour => Components.DISTRIBUTE,
+    :background => 0x666666,
+  });
+
+  Data.battery = 0;
+  dial.assignArcAttributes();
+  Test.assertEqual(Colours.RED, dial.arc.foreground);
+  Test.assertEqual(0.0, dial.arc.percentage);
+
+  Data.battery = 19;
+  dial.assignArcAttributes();
+  Test.assertEqual(Colours.RED, dial.arc.foreground);
+
+  Data.battery = 20;
+  dial.assignArcAttributes();
+  Test.assertEqual(Colours.YELLOW, dial.arc.foreground);
+
+  Data.battery = 40;
+  dial.assignArcAttributes();
+  Test.assertEqual(Colours.BLUE, dial.arc.foreground);
+
+  Data.battery = 60;
+  dial.assignArcAttributes();
+  Test.assertEqual(Colours.AQUA, dial.arc.foreground);
+
+  Data.battery = 80;
+  dial.assignArcAttributes();
+  Test.assertEqual(Colours.GREEN, dial.arc.foreground);
+
+  Data.battery = 100;
+  dial.assignArcAttributes();
+  Test.assertEqual(Colours.GREEN, dial.arc.foreground);
+  Test.assertEqual(1.0, dial.arc.percentage);
+  Test.assertEqual(0x666666, dial.arc.background);
+  return true;
+}
+
+(:test)
+function testStepDialKeepsOverflowColoursAndBackground(logger) {
+  Layout.center = new Types.Point(120, 120);
+  Data.activityInfo.steps = 150;
+  Data.activityInfo.stepGoal = 100;
+  var dial = new Components.Dial({
+    :identifier => "steps",
+    :data => :rawStepsPercentage,
+    :arcStart => 225,
+    :arcEnd => 135,
+    :arcRadius => 120,
+    :arcThickness => 8,
+    :foreground => [Colours.AQUA, Colours.YELLOW],
+    :background => 0x666666,
+  });
+
+  dial.assignArcAttributes();
+
+  Test.assertEqual(0.5, dial.arc.percentage);
+  Test.assertEqual(Colours.YELLOW, dial.arc.foreground);
+  Test.assertEqual(Colours.AQUA, dial.arc.background);
+  return true;
+}
+
+(:test)
 function testFullStepArcHasFixedNoonHash(logger) {
   var dc = new HashRecordingDc();
 

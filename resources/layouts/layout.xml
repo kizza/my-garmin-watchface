@@ -85,7 +85,8 @@
       <param name="arcRadius">20</param>
       <param name="arcThickness">4</param>
       <!-- <param name="iconChar">"0"</param> -->
-      <param name="foreground">[Colours.BLUE, Colours.AQUA]</param>
+      <param name="foreground">[Colours.RED, Colours.YELLOW, Colours.BLUE, Colours.AQUA, Colours.MINT, Colours.GREEN]</param>
+      <param name="foregroundBehaviour">Components.DISTRIBUTE</param>
       <param name="background">0x666666</param>
       <!-- <param name="label">"Steps"</param> -->
       <!-- <param name="font">:tertiary</param> -->
