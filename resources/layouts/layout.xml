@@ -62,7 +62,7 @@
     </drawable>
     <drawable id="mysteps" class="Components.Label">
       <param name="data">:steps</param>
-      <param name="anchor">Components.LEFT</param>
+      <param name="anchor">Components.RIGHT</param>
       <param name="font">:tertiary</param>
       <param name="color">0xFFFFFF</param>
       <param name="offsetAngle">170</param>
@@ -70,7 +70,7 @@
     </drawable>
     <drawable id="stepsgoal" class="Components.Label">
       <param name="data">:stepsGoal</param>
-      <param name="anchor">Components.LEFT</param>
+      <param name="anchor">Components.RIGHT</param>
       <!-- <param name="font">:smallest</param> -->
       <param name="font">Graphics.FONT_XTINY</param>
       <param name="color">0xFFFFFF</param>

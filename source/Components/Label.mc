@@ -6,6 +6,7 @@ module Components {
   enum LabelAnchor {
     CENTER = 0,
     LEFT,
+    RIGHT,
   }
 
   class Label extends Base {
@@ -65,6 +66,10 @@ module Components {
       // self.x = self.offset.x - (self.getWidth(dc) / 2);
       if (self.anchor == CENTER) {
         self.x = offset.x - (self.getWidth(dc) / 2);
+      } else if (self.anchor == RIGHT) {
+        self.x = offset.x - self.getWidth(dc);
+      } else {
+        self.x = offset.x;
       }
       self.y = offset.y;
 

@@ -53,6 +53,31 @@ function testLabelWidthMemoReusesAndInvalidatesMeasurements(logger) {
 }
 
 (:test)
+function testRightAnchoredLabelKeepsItsRightEdgeAsTextGrows(logger) {
+  Layout.center = new Types.Point(120, 120);
+  var label = new Components.Label({
+    :text => "0",
+    :font => 0,
+    :color => 0,
+    :anchor => Components.RIGHT,
+  });
+  var dc = new CountingTextWidthDc();
+
+  label.draw(dc as Toybox.Graphics.Dc);
+  label.draw(dc as Toybox.Graphics.Dc);
+
+  Test.assertEqual(110, dc.drawnX);
+  Test.assertEqual(1, dc.widthMeasurements);
+
+  label.text = "100";
+  label.draw(dc as Toybox.Graphics.Dc);
+
+  Test.assertEqual(90, dc.drawnX);
+  Test.assertEqual(2, dc.widthMeasurements);
+  return true;
+}
+
+(:test)
 function testMemo2InvokesComputationOnlyWhenDependenciesChange(logger) {
   var memo = new Components.Memo2();
   var measurement = new CountingMeasurement();
@@ -103,9 +128,17 @@ class CountingLabelDrawable extends Components.Base {
 
 class CountingTextWidthDc {
   var widthMeasurements = 0;
+  var drawnX;
 
   function getTextWidthInPixels(text, font) {
     widthMeasurements++;
     return text.length() * 10;
+  }
+
+  function setColor(foreground, background) {
+  }
+
+  function drawText(x, y, font, text, justification) {
+    drawnX = x;
   }
 }
