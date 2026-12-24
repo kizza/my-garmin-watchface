@@ -27,6 +27,38 @@ function testStepsWellBeyondGoalPreserveLapCount(logger) {
 }
 
 (:test)
+function testStepLabelsUseCompactThousandsWithoutChangingDialProgress(logger) {
+  Data.activityInfo.steps = 5300;
+  Data.activityInfo.stepGoal = 4000;
+
+  var steps = Data.lookup(:steps);
+  var stepGoal = Data.lookup(:stepsGoal);
+  var rawStepsPercentage = Data.lookup(:rawStepsPercentage);
+
+  Test.assertEqual("5.3k", steps);
+  Test.assertEqual("4k", stepGoal);
+  Test.assertEqual(1.325, rawStepsPercentage);
+  return true;
+}
+
+(:test)
+function testStepLabelsKeepSmallValuesAndRoundToOneDecimal(logger) {
+  Data.activityInfo.steps = 999;
+  var smallSteps = Data.lookup(:steps);
+
+  Data.activityInfo.steps = 1049;
+  var belowHalfway = Data.lookup(:steps);
+
+  Data.activityInfo.steps = 1050;
+  var halfway = Data.lookup(:steps);
+
+  Test.assertEqual("999", smallSteps);
+  Test.assertEqual("1k", belowHalfway);
+  Test.assertEqual("1.1k", halfway);
+  return true;
+}
+
+(:test)
 function testEmptyAndFullBatteryPercentages(logger) {
   Data.battery = 0;
   var emptyBatteryPercentage = Data.lookup(:batteryPercentage);

@@ -70,6 +70,7 @@ for file in "$SOURCE_DIR/ttf"/*; do
       chars="0123456789"
       # [[ $size < 40 ]] && chars="${chars} MonTueWdhFriSatJbApylgOcNvD"
       (( $size < 40 )) && chars="${chars} ABCDEFGHIJKLMNOPQRSTUVWQYZabcdefghijklmnopqrstuvwqyz"
+      [[ "$font" == "AdventPro-Regular" && "$size" -eq 24 ]] && chars="${chars}."
       build_font "$font" "$size" "$chars"
 
       # Append to fonts.xml

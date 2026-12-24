@@ -1,5 +1,6 @@
 import Toybox.ActivityMonitor;
 import Toybox.Lang;
+using Toybox.Math;
 using Toybox.WatchUi as Ui;
 using Toybox.System;
 using Toybox.Time.Gregorian;
@@ -81,9 +82,9 @@ module Data {
       case "date":
         return Data.date;
       case "steps":
-        return Data.activityInfo.steps;
+        return formatStepCount(Data.activityInfo.steps);
       case "stepsGoal":
-        return Data.activityInfo.stepGoal;
+        return formatStepCount(Data.activityInfo.stepGoal);
       case "stepsPercentage":
         if (Data.activityInfo.stepGoal == 0) { return 0.0; }
         return percentage(Data.activityInfo.steps * 1.0, Data.activityInfo.stepGoal);
@@ -92,6 +93,17 @@ module Data {
         return (Data.activityInfo.steps * 1.0) / Data.activityInfo.stepGoal;
     }
     return "?";
+  }
+
+  function formatStepCount(count as Number) as String {
+    if (count < 1000) { return count.toString(); }
+
+    var roundedTenths = Math.floor(count / 100.0 + 0.5).toNumber();
+    var thousands = Math.floor(roundedTenths / 10.0).toNumber();
+    var tenths = roundedTenths % 10;
+    if (tenths == 0) { return thousands.toString() + "k"; }
+
+    return thousands.toString() + "." + tenths.toString() + "k";
   }
 
   function buildDate() {

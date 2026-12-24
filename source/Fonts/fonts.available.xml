@@ -11,7 +11,7 @@
   <font id="AdventProRegular16" filename="bitmap/AdventPro-Regular-16.fnt" filter="0123456789 ABCDEFGHIJKLMNOPQRSTUVWQYZabcdefghijklmnopqrstuvwqyz" antialias="true" />
   <font id="AdventProRegular18" filename="bitmap/AdventPro-Regular-18.fnt" filter="0123456789 ABCDEFGHIJKLMNOPQRSTUVWQYZabcdefghijklmnopqrstuvwqyz" antialias="true" />
   <font id="AdventProRegular20" filename="bitmap/AdventPro-Regular-20.fnt" filter="0123456789 ABCDEFGHIJKLMNOPQRSTUVWQYZabcdefghijklmnopqrstuvwqyz" antialias="true" />
-  <font id="AdventProRegular24" filename="bitmap/AdventPro-Regular-24.fnt" filter="0123456789 ABCDEFGHIJKLMNOPQRSTUVWQYZabcdefghijklmnopqrstuvwqyz" antialias="true" />
+  <font id="AdventProRegular24" filename="bitmap/AdventPro-Regular-24.fnt" filter="0123456789 ABCDEFGHIJKLMNOPQRSTUVWQYZabcdefghijklmnopqrstuvwqyz." antialias="true" />
   <font id="AdventProRegular90" filename="bitmap/AdventPro-Regular-90.fnt" filter="0123456789" antialias="true" />
   <font id="AdventProRegular120" filename="bitmap/AdventPro-Regular-120.fnt" filter="0123456789" antialias="true" />
   <font id="AdventProRegular144" filename="bitmap/AdventPro-Regular-144.fnt" filter="0123456789" antialias="true" />
