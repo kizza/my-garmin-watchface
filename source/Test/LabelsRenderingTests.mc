@@ -25,6 +25,59 @@ function testLabelsMeasureAndDrawEachChildOnce(logger) {
   return true;
 }
 
+(:test)
+function testLabelWidthMemoReusesAndInvalidatesMeasurements(logger) {
+  Layout.center = new Types.Point(120, 120);
+  var label = new Components.Label({
+    :text => "10",
+    :font => 0,
+    :color => 0,
+  });
+  var dc = new CountingTextWidthDc();
+
+  label.getWidth(dc);
+  label.getWidth(dc);
+
+  Test.assertEqual(1, dc.widthMeasurements);
+
+  label.text = "11";
+  label.getWidth(dc);
+
+  Test.assertEqual(2, dc.widthMeasurements);
+
+  label.loadedFont = 1;
+  label.getWidth(dc);
+
+  Test.assertEqual(3, dc.widthMeasurements);
+  return true;
+}
+
+(:test)
+function testMemo2InvokesComputationOnlyWhenDependenciesChange(logger) {
+  var memo = new Components.Memo2();
+  var measurement = new CountingMeasurement();
+  memo.resolve("10", 0, measurement, :measure, null);
+
+  memo.resolve("10", 0, measurement, :measure, null);
+
+  Test.assertEqual(1, measurement.calls);
+
+  memo.resolve("10", 1, measurement, :measure, null);
+  memo.resolve("11", 1, measurement, :measure, null);
+
+  Test.assertEqual(3, measurement.calls);
+  return true;
+}
+
+class CountingMeasurement {
+  var calls = 0;
+
+  function measure(context, text, font) {
+    calls++;
+    return text.length();
+  }
+}
+
 class CountingLabelDrawable extends Components.Base {
   var stateUpdates = 0;
   var widthMeasurements = 0;
@@ -45,5 +98,14 @@ class CountingLabelDrawable extends Components.Base {
 
   function draw(dc) {
     draws++;
+  }
+}
+
+class CountingTextWidthDc {
+  var widthMeasurements = 0;
+
+  function getTextWidthInPixels(text, font) {
+    widthMeasurements++;
+    return text.length() * 10;
   }
 }

@@ -22,6 +22,7 @@ module Components {
     var font, loadedFont;
     var data;
     var anchor = CENTER;
+    var widthMemo as Memo2;
     // var offsetRadius, offsetAngle, offsetParent;
     // var x, y;
 
@@ -45,6 +46,7 @@ module Components {
 
       self.buildFont();
       self.updateState();
+      widthMemo = new Memo2();
     }
 
     function updateState() {
@@ -81,7 +83,11 @@ module Components {
     }
 
     function getWidth(dc) {
-      return dc.getTextWidthInPixels(self.text.toString(), self.loadedFont);
+      return widthMemo.resolve(self.text, self.loadedFont, self, :measureWidth, dc);
+    }
+
+    function measureWidth(dc, text, font) {
+      return dc.getTextWidthInPixels(text.toString(), font);
     }
 
     function getHeight(dc) {
